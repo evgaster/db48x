@@ -630,7 +630,9 @@ QMAKE_SPECS = android-clang
 QMAKE_ENV = 	export ANDROID_SDK_ROOT=$(ANDROID_SDK_ROOT) ;	\
 		export ANDROID_NDK_ROOT=$(ANDROID_NDK_ROOT) ;	\
 		export KEYSTORE_PATH=$(ANDROID_KEYSTORE) ;	\
-		export JAVA_HOME=$(ANDROID_JAVA_HOME);
+		export JAVA_HOME=$(ANDROID_JAVA_HOME);          \
+		export ORG_GRADLE_PROJECT_PACKAGE_VERSION=$(PACKAGE_VERSION);
+
 # Each build (db48x, db50x) gets its own output directory so the Gradle
 # project, libs/, and res/ don't cross-contaminate each other.
 ANDROID_OUTPUT_DIR ?= android/$(NAME)
