@@ -47,18 +47,18 @@ jobs:
       uses: actions/cache@v6
       id: cache-qt
       with:
-        path: /opt/Qt/6.9.2
-        key: qt-6.9.2-linux-gcc_64-qtmultimedia
+        path: /opt/Qt/6.12.0
+        key: qt-6.12.0-linux-gcc_64-qtmultimedia
 
     - name: Install Qt
       if: steps.cache-qt.outputs.cache-hit != 'true'
       run: |
         python3 -m pip install aqtinstall
-        python3 -m aqt install-qt linux desktop 6.9.2 --outputdir /opt/Qt \
+        python3 -m aqt install-qt linux desktop 6.12.0 --outputdir /opt/Qt \
           --modules qtmultimedia
 
     - name: Add Qt to PATH
-      run: echo "/opt/Qt/6.9.2/gcc_64/bin" >> "$GITHUB_PATH"
+      run: echo "/opt/Qt/6.12.0/gcc_64/bin" >> "$GITHUB_PATH"
 
     - name: Build simulator
       run: |
@@ -106,18 +106,18 @@ jobs:
       uses: actions/cache@v6
       id: cache-qt
       with:
-        path: /opt/Qt/6.9.2
-        key: qt-6.9.2-linux-gcc_64-qtmultimedia
+        path: /opt/Qt/6.12.0
+        key: qt-6.12.0-linux-gcc_64-qtmultimedia
 
     - name: Install Qt
       if: steps.cache-qt.outputs.cache-hit != 'true'
       run: |
         python3 -m pip install aqtinstall
-        python3 -m aqt install-qt linux desktop 6.9.2 --outputdir /opt/Qt \
+        python3 -m aqt install-qt linux desktop 6.12.0 --outputdir /opt/Qt \
           --modules qtmultimedia
 
     - name: Add Qt to PATH
-      run: echo "/opt/Qt/6.9.2/gcc_64/bin" >> "$GITHUB_PATH"
+      run: echo "/opt/Qt/6.12.0/gcc_64/bin" >> "$GITHUB_PATH"
 
     - name: Build color DM32 simulator
       run: |
@@ -180,19 +180,19 @@ jobs:
       uses: actions/cache@v6
       id: cache-qt
       with:
-        path: /opt/Qt/6.9.2
-        key: qt-6.9.2-linux-gcc_64-qtmultimedia
+        path: /opt/Qt/6.12.0
+        key: qt-6.12.0-linux-gcc_64-qtmultimedia
 
     - name: Install Qt
       if: steps.cache-qt.outputs.cache-hit != 'true'
       run: |
         dnf install -y python3 python3-pip
         python3 -m pip install aqtinstall
-        python3 -m aqt install-qt linux desktop 6.9.2 --outputdir /opt/Qt \
+        python3 -m aqt install-qt linux desktop 6.12.0 --outputdir /opt/Qt \
           --modules qtmultimedia
 
     - name: Add Qt to PATH
-      run: echo "/opt/Qt/6.9.2/gcc_64/bin" >> "$GITHUB_PATH"
+      run: echo "/opt/Qt/6.12.0/gcc_64/bin" >> "$GITHUB_PATH"
 
     - name: Download simulator
       uses: actions/download-artifact@v7
@@ -253,19 +253,19 @@ jobs:
       uses: actions/cache@v6
       id: cache-qt
       with:
-        path: /opt/Qt/6.9.2
-        key: qt-6.9.2-linux-gcc_64-qtmultimedia
+        path: /opt/Qt/6.12.0
+        key: qt-6.12.0-linux-gcc_64-qtmultimedia
 
     - name: Install Qt
       if: steps.cache-qt.outputs.cache-hit != 'true'
       run: |
         dnf install -y python3 python3-pip
         python3 -m pip install aqtinstall
-        python3 -m aqt install-qt linux desktop 6.9.2 --outputdir /opt/Qt \
+        python3 -m aqt install-qt linux desktop 6.12.0 --outputdir /opt/Qt \
           --modules qtmultimedia
 
     - name: Add Qt to PATH
-      run: echo "/opt/Qt/6.9.2/gcc_64/bin" >> "$GITHUB_PATH"
+      run: echo "/opt/Qt/6.12.0/gcc_64/bin" >> "$GITHUB_PATH"
 
     - name: Download simulator
       uses: actions/download-artifact@v7
