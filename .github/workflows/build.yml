@@ -63,6 +63,8 @@ jobs:
 
     - name: Build simulator
       run: |
+        git describe
+        echo ${VERSION}
         echo "${{ github.run_number }}" > .build_id
         make sim
 
