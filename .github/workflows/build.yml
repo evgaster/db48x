@@ -66,8 +66,6 @@ jobs:
 
     - name: Build simulator
       run: |
-        git describe
-        echo ${VERSION}
         echo "${{ github.run_number }}" > .build_id
         make sim
 
@@ -174,15 +172,16 @@ jobs:
       LANG: C.UTF-8
       LC_ALL: C.UTF-8
       QT_QPA_PLATFORM: offscreen
-    steps:
-    - name: Install git
-      run: dnf install -y git
 
-    - name: Checkout code
-      uses: actions/checkout@v6
-      with:
-        fetch-depth: 0
-        submodules: recursive
+    steps:
+    # - name: Install git
+    #   run: dnf install -y git
+
+    # - name: Checkout code
+    #   uses: actions/checkout@v6
+    #   with:
+    #     fetch-depth: 0
+    #     submodules: recursive
 
     - name: Install runtime dependencies
       run: |
