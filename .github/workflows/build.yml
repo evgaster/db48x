@@ -24,6 +24,9 @@ jobs:
       LANG: C.UTF-8
       LC_ALL: C.UTF-8
       QT_QPA_PLATFORM: offscreen
+      GIT_CONFIG_COUNT: 1
+      GIT_CONFIG_KEY_0: safe.directory
+      GIT_CONFIG_VALUE_0: "*"
 
     steps:
     - name: Install git
@@ -37,7 +40,7 @@ jobs:
 
     - name: Install system dependencies
       run: |
-        dnf install -y @development-tools gcc gcc-c++ git which python3 \
+        dnf install -y @development-tools gcc gcc-c++ which python3 \
           python3-pip glibc-langpack-en \
           pulseaudio-libs-devel \
           libxcb-devel mesa-libGL-devel libxkbcommon-x11-devel freetype-devel \
