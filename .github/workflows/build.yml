@@ -32,6 +32,7 @@ jobs:
     - name: Checkout code
       uses: actions/checkout@v6
       with:
+        fetch-depth: 0
         submodules: recursive
 
     - name: Install system dependencies
@@ -71,7 +72,10 @@ jobs:
         name: db48x-simulator-linux-fedora
         path: |
           db48x
+          state/
           help/
+          config/
+          library/
         retention-days: 7
 
   build-color-simulator-linux-fedora:
@@ -91,6 +95,7 @@ jobs:
     - name: Checkout code
       uses: actions/checkout@v6
       with:
+        fetch-depth: 0
         submodules: recursive
 
     - name: Install system dependencies
@@ -130,7 +135,10 @@ jobs:
         name: db50x-color-simulator-linux-fedora
         path: |
           db50x
+          state/
           help/
+          config/
+          library/
         retention-days: 7
 
   test-simulator-linux-fedora:
@@ -168,6 +176,7 @@ jobs:
     - name: Checkout code
       uses: actions/checkout@v6
       with:
+        fetch-depth: 0
         submodules: recursive
 
     - name: Install runtime dependencies
@@ -241,6 +250,7 @@ jobs:
     - name: Checkout code
       uses: actions/checkout@v6
       with:
+        fetch-depth: 0
         submodules: recursive
 
     - name: Install runtime dependencies
